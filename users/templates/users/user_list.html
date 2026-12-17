@@ -1,0 +1,48 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Пользователи сервиса{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Пользователи сервиса</h2>
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Имя</th>
+        <th>Статус</th>
+        <th>Действие</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users_list %}
+        <tr>
+          <td>{{ u.pk }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.first_name }} {{ u.last_name }}</td>
+          <td>
+            {% if u.is_active %}
+              <span class="badge bg-success">Активен</span>
+            {% else %}
+              <span class="badge bg-danger">Заблокирован</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if not u.is_superuser and u != user %}
+              <form method="post" action="{% url 'users:user_toggle_active' u.pk %}" class="d-inline">
+                {% csrf_token %}
+                {% if u.is_active %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Заблокировать</button>
+                {% else %}
+                  <button type="submit" class="btn btn-sm btn-outline-success">Разблокировать</button>
+                {% endif %}
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

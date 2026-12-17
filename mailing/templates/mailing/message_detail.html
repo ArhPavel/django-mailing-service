@@ -1,0 +1,19 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}{{ message_obj.subject }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <a href="{% url 'mailing:message_list' %}" class="btn btn-outline-secondary mb-3">← К списку сообщений</a>
+  <div class="card shadow-sm">
+    <div class="card-header"><h4 class="my-0">{{ message_obj.subject }}</h4></div>
+    <div class="card-body">
+      <div class="mb-4">{{ message_obj.body|linebreaks }}</div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'mailing:message_update' message_obj.pk %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'mailing:message_delete' message_obj.pk %}" class="btn btn-danger">Удалить</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Рассылка #{{ mailing.pk }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <a href="{% url 'mailing:mailing_list' %}" class="btn btn-outline-secondary mb-3">← К списку рассылок</a>
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h4 class="my-0">Рассылка #{{ mailing.pk }}: {{ mailing.message.subject }}</h4>
+      <span class="badge bg-info text-dark fs-6">{{ mailing.current_status }}</span>
+    </div>
+    <div class="card-body">
+      <p><strong>Окно отправки:</strong> с {{ mailing.start_time|date:"d.m.Y H:i" }} по {{ mailing.end_time|date:"d.m.Y H:i" }}</p>
+      <p><strong>Состояние:</strong> {% if mailing.is_active %}Активна{% else %}<span class="text-danger">Отключена менеджером</span>{% endif %}</p>
+      <p><strong>Текст письма:</strong><br>{{ mailing.message.body|linebreaks }}</p>
+      <p><strong>Получатели ({{ mailing.recipients.count }}):</strong></p>
+      <ul>
+        {% for rec in mailing.recipients.all %}
+          <li>{{ rec.full_name }} ({{ rec.email }})</li>
+        {% endfor %}
+      </ul>
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        {% if mailing.owner == user or user.is_superuser %}
+          <form method="post" action="{% url 'mailing:mailing_send' mailing.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">Запустить рассылку сейчас</button>
+          </form>
+          <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning">Редактировать</a>
+          <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger">Удалить</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
