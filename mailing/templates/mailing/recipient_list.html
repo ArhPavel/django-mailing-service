@@ -1,0 +1,43 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Клиенты (получатели){% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Получатели рассылок</h2>
+    <a href="{% url 'mailing:recipient_create' %}" class="btn btn-primary">+ Добавить клиента</a>
+  </div>
+
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Ф. И. О.</th>
+        <th>Email</th>
+        <th>Комментарий</th>
+        <th>Владелец</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for rec in recipients %}
+        <tr>
+          <td><a href="{% url 'mailing:recipient_detail' rec.pk %}">{{ rec.full_name }}</a></td>
+          <td>{{ rec.email }}</td>
+          <td>{{ rec.comment|truncatechars:60 }}</td>
+          <td>{{ rec.owner.email }}</td>
+          <td>
+            <a href="{% url 'mailing:recipient_detail' rec.pk %}" class="btn btn-sm btn-outline-primary">Открыть</a>
+            {% if rec.owner == user or user.is_superuser %}
+              <a href="{% url 'mailing:recipient_update' rec.pk %}" class="btn btn-sm btn-outline-warning">Изменить</a>
+              <a href="{% url 'mailing:recipient_delete' rec.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-center text-muted">Клиентов пока нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

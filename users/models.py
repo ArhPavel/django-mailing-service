@@ -1,7 +1,6 @@
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 
-
 class CustomUserManager(BaseUserManager):
     def create_user(self, email, password=None, **extra_fields):
         if not email:
@@ -23,21 +22,29 @@ class CustomUserManager(BaseUserManager):
 
         return self.create_user(email, password, **extra_fields)
 
-
 class CustomUser(AbstractBaseUser, PermissionsMixin):
-    email = models.EmailField(unique=True, verbose_name='email address')
-    first_name = models.CharField(max_length=30, blank=True, verbose_name='First Name')
-    last_name = models.CharField(max_length=30, blank=True, verbose_name='Last Name')
-    avatar = models.ImageField(upload_to='avatars/', blank=True, null=True, verbose_name='avatar')
-    telephone = models.CharField(max_length=11, blank=True, null=True, verbose_name='Telephone')
-    country = models.CharField(max_length=50, blank=True, null=True, verbose_name='Country')
-    is_active = models.BooleanField(default=True, verbose_name='active')
-    is_staff = models.BooleanField(default=False, verbose_name='staff status')
+    email = models.EmailField(unique=True, verbose_name='Электронная почта')
+    first_name = models.CharField(max_length=30, blank=True, verbose_name='Имя')
+    last_name = models.CharField(max_length=30, blank=True, verbose_name='Фамилия')
+    avatar = models.ImageField(upload_to='avatars/', blank=True, null=True, verbose_name='Аватар')
+    telephone = models.CharField(max_length=11, blank=True, null=True, verbose_name='Телефон')
+    country = models.CharField(max_length=50, blank=True, null=True, verbose_name='Страна')
+    is_active = models.BooleanField(default=True, verbose_name='Активен')
+    is_staff = models.BooleanField(default=False, verbose_name='Статус персонала')
+    token = models.CharField(max_length=100, blank=True, null=True, verbose_name='Токен подтверждения')
+
 
     objects = CustomUserManager()
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
+
+    class Meta:
+        verbose_name = 'пользователь'
+        verbose_name_plural = 'пользователи'
+        permissions = [
+            ('can_block_user', 'Может блокировать пользователей сервиса'),
+        ]
 
     def __str__(self):
         return self.email

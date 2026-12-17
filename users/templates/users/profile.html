@@ -1,30 +1,16 @@
-{% extends 'catalog/base.html' %}
+{% extends 'mailing/base.html' %}
 
-{% block title %}Мой профиль{% endblock %}
+{% block title %}Профиль{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <form method="POST" enctype="multipart/form-data">
-        <div class="card shadow-sm">
-          <div class="card-header">
-            <h4 class="my-0">Редактирование профиля</h4>
-          </div>
-          <div class="card-body">
-            {% if user.avatar %}
-              <div class="text-center mb-3">
-                <img src="{{ user.avatar.url }}" alt="Аватар" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
-              </div>
-            {% endif %}
-            {% csrf_token %}
-            {{ form.as_p }}
-          </div>
-          <div class="card-footer d-flex justify-content-between">
-            <a href="{% url 'catalog:category_list' %}" class="btn btn-outline-secondary">На главную</a>
-            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
-          </div>
-        </div>
+<div class="container py-4">
+  <div class="card shadow-sm mx-auto" style="max-width: 550px;">
+    <div class="card-header"><h4 class="my-0">Мой профиль</h4></div>
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
       </form>
     </div>
   </div>

@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Сервис рассылок{% endblock %}</title>
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <header class="py-3 mb-4 border-bottom bg-light">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <a href="{% url 'mailing:home' %}" class="text-dark text-decoration-none fs-4 fw-bold">MailService</a>
+      <ul class="nav nav-pills align-items-center">
+        <li class="nav-item"><a href="{% url 'mailing:home' %}" class="nav-link">Главная</a></li>
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a href="{% url 'mailing:mailing_list' %}" class="nav-link">Рассылки</a></li>
+          <li class="nav-item"><a href="{% url 'mailing:message_list' %}" class="nav-link">Сообщения</a></li>
+          <li class="nav-item"><a href="{% url 'mailing:recipient_list' %}" class="nav-link">Клиенты</a></li>
+          <li class="nav-item"><a href="{% url 'mailing:attempt_list' %}" class="nav-link">Попытки</a></li>
+          {% if perms.users.can_block_user or user.is_superuser %}
+            <li class="nav-item"><a href="{% url 'users:user_list' %}" class="nav-link">Пользователи</a></li>
+          {% endif %}
+          <li class="nav-item ms-3">
+            <a href="{% url 'users:profile' %}" class="text-decoration-none text-muted small me-2">{{ user.email }}</a>
+            <form method="post" action="{% url 'users:logout' %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-danger btn-sm">Выйти</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item"><a href="{% url 'users:login' %}" class="nav-link">Войти</a></li>
+          <li class="nav-item"><a href="{% url 'users:register' %}" class="btn btn-primary btn-sm ms-2">Регистрация</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </header>
+
+  <main class="flex-grow-1">
+    <div class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="py-3 mt-5 border-top text-center text-muted">
+    <div class="container">© 2026 Сервис управления рассылками</div>
+  </footer>
+
+  <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

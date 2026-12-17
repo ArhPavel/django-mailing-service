@@ -1,0 +1,32 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Сообщения{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Шаблоны сообщений</h2>
+    <a href="{% url 'mailing:message_create' %}" class="btn btn-primary">+ Создать сообщение</a>
+  </div>
+
+  <div class="row g-3">
+    {% for msg in messages_list %}
+      <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ msg.subject }}</h5>
+            <p class="card-text text-muted flex-grow-1">{{ msg.body|truncatechars:140 }}</p>
+            <div class="d-flex gap-2 mt-3">
+              <a href="{% url 'mailing:message_detail' msg.pk %}" class="btn btn-sm btn-outline-primary">Открыть</a>
+              <a href="{% url 'mailing:message_update' msg.pk %}" class="btn btn-sm btn-outline-warning">Изменить</a>
+              <a href="{% url 'mailing:message_delete' msg.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">Сообщений пока нет.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

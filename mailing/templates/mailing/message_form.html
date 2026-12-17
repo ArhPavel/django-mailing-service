@@ -1,0 +1,23 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}{% if object %}Редактировать сообщение{% else %}Новое сообщение{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-header">
+      <h4 class="my-0">{% if object %}Редактировать сообщение{% else %}Создать сообщение{% endif %}</h4>
+    </div>
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex justify-content-between mt-3">
+          <a href="{% url 'mailing:message_list' %}" class="btn btn-outline-secondary">Отмена</a>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

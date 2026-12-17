@@ -1,0 +1,37 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Попытки рассылок{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">История попыток рассылок</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Дата и время</th>
+        <th>Рассылка</th>
+        <th>Статус</th>
+        <th>Ответ сервера</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for attempt in attempts %}
+        <tr>
+          <td>{{ attempt.attempt_time|date:"d.m.Y H:i:s" }}</td>
+          <td><a href="{% url 'mailing:mailing_detail' attempt.mailing.pk %}">#{{ attempt.mailing.pk }} — {{ attempt.mailing.message.subject }}</a></td>
+          <td>
+            {% if attempt.status == 'Успешно' %}
+              <span class="badge bg-success">{{ attempt.status }}</span>
+            {% else %}
+              <span class="badge bg-danger">{{ attempt.status }}</span>
+            {% endif %}
+          </td>
+          <td>{{ attempt.server_response }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="text-center text-muted">Попыток отправки ещё не было.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

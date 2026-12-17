@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'users',
+    'mailing',
 ]
 
 MIDDLEWARE = [
@@ -125,8 +126,8 @@ SERVER_EMAIL = EMAIL_HOST_USER
 
 # Настройки авторизации и редиректов
 LOGIN_URL = 'users:login'
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = 'mailing:home'
+LOGOUT_REDIRECT_URL = 'mailing:home'
 
 CACHE_ENABLED = True
 CACHES = {

@@ -1,0 +1,19 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Удаление сообщения{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="card border-danger mx-auto" style="max-width: 500px;">
+    <div class="card-header bg-danger text-white">Удаление сообщения</div>
+    <div class="card-body">
+      <p>Удалить сообщение <strong>«{{ object.subject }}»</strong>?</p>
+      <form method="post" class="d-flex justify-content-between">
+        {% csrf_token %}
+        <a href="{% url 'mailing:message_detail' object.pk %}" class="btn btn-outline-secondary">Отмена</a>
+        <button type="submit" class="btn btn-danger">Удалить</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
